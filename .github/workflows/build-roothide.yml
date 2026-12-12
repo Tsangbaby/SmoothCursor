@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 env:
-  SOURCE_REV: ec826f848d3b51a8336748bb69dd249ea2979732
+  SOURCE_REV: b8b5982134c408a5706d261499646204ab577524
   THEOS_REV: 958fea4f779943505b15b93c88bb4db8d97b346d
   DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
   GIT_TERMINAL_PROMPT: '0'
