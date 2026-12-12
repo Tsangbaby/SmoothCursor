@@ -4,7 +4,7 @@ Depends: mobilesubstrate, firmware (>= 6.0)
 Conflicts: org.thebigboss.smoothcursor, com.ps.smoothcursorios13
 Replaces: org.thebigboss.smoothcursor, com.ps.smoothcursorios13
 Provides: org.thebigboss.smoothcursor, com.ps.smoothcursorios13
-Version: 1.0.0
+Version: 1.1.0
 Architecture: iphoneos-arm
 Description: Office 2013-styled cursor animation.
 Maintainer: PoomSmart
