@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 env:
-  SOURCE_REV: d40b9c7b08f004b8a62a226d6c82007ff178e480
+  SOURCE_REV: f0ebfda680fee29320580f7e5d23d094ba1adc17
   THEOS_REV: 958fea4f779943505b15b93c88bb4db8d97b346d
   DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
   GIT_TERMINAL_PROMPT: '0'
@@ -70,7 +70,7 @@ jobs:
           set -euo pipefail
           sed -i '' 's/ifeq ($(THEOS_PACKAGE_SCHEME),rootless)/ifneq ($(THEOS_PACKAGE_SCHEME),)/' Makefile
           grep -n 'THEOS_PACKAGE_SCHEME' Makefile
-          grep -q '^Version: 1.0.0$' control
+          grep -q '^Version: 1.1.0$' control
 
       - name: Prepare build dependencies
         run: |
@@ -130,7 +130,7 @@ jobs:
             deb="${debs[0]}"
             dpkg-deb -I "$deb"
             test "$(dpkg-deb -f "$deb" Package)" = com.ps.smoothcursor
-            test "$(dpkg-deb -f "$deb" Version)" = 1.0.0
+            test "$(dpkg-deb -f "$deb" Version)" = 1.1.0
             test "$(dpkg-deb -f "$deb" Architecture)" = iphoneos-arm64e
             dpkg-deb -c "$deb" > "$out/dpkg-contents.txt"
             payload="$RUNNER_TEMP/smoothcursor-payload"
