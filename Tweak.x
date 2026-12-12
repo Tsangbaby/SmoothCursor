@@ -19,8 +19,7 @@ static const void *kSmoothCursorGhostKey = &kSmoothCursorGhostKey;
 
 static UIColor *SmoothCursorColor(UIView *cursor) {
     UIColor *color = cursor.backgroundColor;
-    CGFloat alpha = 0;
-    if (!color || ([color getWhite:NULL alpha:&alpha] && alpha == 0) || CGColorGetAlpha(color.CGColor) == 0)
+    if (!color || CGColorGetAlpha(color.CGColor) == 0)
         color = cursor.tintColor ?: [UIColor systemBlueColor];
     return color;
 }
