@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 env:
-  SOURCE_REV: dfd9148a9180d799cff31e891a543764ccf40d44
+  SOURCE_REV: d40b9c7b08f004b8a62a226d6c82007ff178e480
   THEOS_REV: 958fea4f779943505b15b93c88bb4db8d97b346d
   DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
   GIT_TERMINAL_PROMPT: '0'
@@ -62,6 +62,15 @@ jobs:
             xcrun --sdk iphoneos --show-sdk-version
             xcrun --sdk iphoneos --show-sdk-path
           } 2>&1 | tee "$out/toolchain.log"
+
+      # Upstream Makefile only treats rootless as modern; route roothide the same way
+      # (avoids the legacy Xcode11 toolchain PREFIX used for rootful builds).
+      - name: Adapt Makefile for RootHide
+        run: |
+          set -euo pipefail
+          sed -i '' 's/ifeq ($(THEOS_PACKAGE_SCHEME),rootless)/ifneq ($(THEOS_PACKAGE_SCHEME),)/' Makefile
+          grep -n 'THEOS_PACKAGE_SCHEME' Makefile
+          grep -q '^Version: 1.0.0$' control
 
       - name: Prepare build dependencies
         run: |
@@ -120,8 +129,8 @@ jobs:
             test "${#debs[@]}" -eq 1 && test -f "${debs[0]}" || exit 1
             deb="${debs[0]}"
             dpkg-deb -I "$deb"
-            test "$(dpkg-deb -f "$deb" Package)" = com.ps.smoothcursorios13
-            test "$(dpkg-deb -f "$deb" Version)" = 0.0.1
+            test "$(dpkg-deb -f "$deb" Package)" = com.ps.smoothcursor
+            test "$(dpkg-deb -f "$deb" Version)" = 1.0.0
             test "$(dpkg-deb -f "$deb" Architecture)" = iphoneos-arm64e
             dpkg-deb -c "$deb" > "$out/dpkg-contents.txt"
             payload="$RUNNER_TEMP/smoothcursor-payload"
